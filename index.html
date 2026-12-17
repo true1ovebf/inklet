@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inklet — мини-Paint в браузере</title>
+  <meta name="description" content="Мини-Paint в браузере: кисти, палитра, ластик и экспорт PNG. Эксперимент, всё работает локально.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top reveal">
+      <div>
+        <p class="kicker">Инструмент · 02</p>
+        <h1>Inklet</h1>
+        <p class="lede">Мини-Paint в браузере. Мой эксперимент.</p>
+      </div>
+      <a class="repo-link" href="https://github.com/true1ovebf/inklet" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        Код на GitHub
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </header>
+
+    <main class="work">
+      <aside class="card toolbar reveal" style="--d:1" aria-label="Инструменты рисования">
+        <div class="tool-group">
+          <span class="group-label">Инструмент</span>
+          <div class="tool-row">
+            <button type="button" class="icon-btn" id="brushBtn" aria-pressed="true" aria-label="Кисть, горячая клавиша B" title="Кисть (B)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="eraserBtn" aria-pressed="false" aria-label="Ластик, горячая клавиша E" title="Ластик (E)">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <label class="group-label" for="sizeSlider">Размер <output id="sizeValue" for="sizeSlider">12 px</output></label>
+          <input type="range" id="sizeSlider" min="1" max="64" value="12" aria-label="Размер кисти в пикселях">
+        </div>
+
+        <div class="tool-group">
+          <span class="group-label">Цвет</span>
+          <div class="colors-row">
+            <button type="button" class="color-dot" data-color="#1B1726" style="background:#1B1726" aria-pressed="false" aria-label="Чернильный цвет"></button>
+            <button type="button" class="color-dot" data-color="#5A4BFF" style="background:#5A4BFF" aria-pressed="true" aria-label="Индиго"></button>
+            <button type="button" class="color-dot" data-color="#FF6B4A" style="background:#FF6B4A" aria-pressed="false" aria-label="Коралловый"></button>
+            <button type="button" class="color-dot" data-color="#FFC145" style="background:#FFC145" aria-pressed="false" aria-label="Солнечный"></button>
+            <button type="button" class="color-dot" data-color="#2EC4B6" style="background:#2EC4B6" aria-pressed="false" aria-label="Бирюзовый"></button>
+            <label class="color-dot custom" id="customLabel" style="background:#A79DFF" title="Свой цвет">
+              <input type="color" id="customColor" value="#A79DFF" aria-label="Свой цвет">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="tool-actions">
+          <button type="button" class="btn btn-ghost" id="undoBtn" disabled title="Ctrl+Z">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+            Отменить
+          </button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+            Очистить
+          </button>
+          <button type="button" class="btn btn-primary" id="saveBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Скачать PNG
+          </button>
+        </div>
+      </aside>
+
+      <section class="canvas-area reveal" style="--d:2" aria-label="Холст">
+        <div class="card canvas-card">
+          <div class="canvas-wrap">
+            <canvas id="canvas" width="1280" height="800" role="img" aria-label="Холст для рисования"></canvas>
+            <div class="canvas-hint" id="canvasHint" aria-hidden="true">Рисуйте здесь</div>
+          </div>
+        </div>
+        <p class="status" id="statusLine" aria-live="polite">Кисть · 12 px · #5A4BFF</p>
+      </section>
+    </main>
+
+    <footer class="footer reveal" style="--d:3">Идея и дизайн — Александра Сёмкина. Код собран с помощью ИИ в Cursor.</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
